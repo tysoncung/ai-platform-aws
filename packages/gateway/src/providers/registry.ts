@@ -30,14 +30,14 @@ export class ProviderRegistry {
 
   resolveForModel(model: string): AIProvider {
     for (const [, provider] of this.providers) {
+      if (provider.name === 'anthropic' && model.startsWith('claude-3-5')) return provider;
+      if (provider.name === 'anthropic' && model.startsWith('claude-3-opus')) return provider;
       if (provider.name === 'bedrock' && model.startsWith('claude-3')) return provider;
       if (provider.name === 'bedrock' && model.startsWith('titan')) return provider;
       if (provider.name === 'openai' && model.startsWith('gpt-')) return provider;
       if (provider.name === 'openai' && model.startsWith('text-embedding')) return provider;
       if (provider.name === 'azure-openai' && model.startsWith('azure-')) return provider;
       if (provider.name === 'gemini' && model.startsWith('gemini-')) return provider;
-      if (provider.name === 'anthropic' && model.startsWith('claude-3-5')) return provider;
-      if (provider.name === 'anthropic' && model.startsWith('claude-3-opus')) return provider;
       if (provider.name === 'cohere' && model.startsWith('command-r')) return provider;
       if (provider.name === 'cohere' && model.startsWith('embed-')) return provider;
     }
