@@ -56,4 +56,16 @@ describe('ProviderRegistry', () => {
     expect(registry.resolveForModel('titan-embed').name).toBe('bedrock');
     expect(() => registry.resolveForModel('unknown-model')).toThrow('No provider found');
   });
+
+  it('prefers direct Anthropic routing over generic Bedrock Claude routing', () => {
+    const registry = new ProviderRegistry();
+    const bedrock = createMockProvider('bedrock');
+    const anthropic = createMockProvider('anthropic');
+    registry.register('bedrock', bedrock);
+    registry.register('anthropic', anthropic);
+
+    expect(registry.resolveForModel('claude-3-5-sonnet').name).toBe('anthropic');
+    expect(registry.resolveForModel('claude-3-opus').name).toBe('anthropic');
+    expect(registry.resolveForModel('claude-3-haiku').name).toBe('bedrock');
+  });
 });
